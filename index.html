@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="A simple responsive task planner with reminders." />
+    <meta name="theme-color" content="#5b50e8" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Planner" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Simple TaskPlanner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- The page has real HTML content, so it is not blank if JavaScript loads slowly. -->
+    <main class="app">
+      <div class="shell">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark">
+              <!--For task planner icon-->
+              <svg viewBox="0 0 30 30" fill="none" stroke="white" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 7H20v13H6.5A2.5 2.5 0 0 1 4 17.5z" />
+              </svg>
+            </span>
+            ✍️Task Planner 📝📆
+          </div>
+          <div class="top-actions">
+      
+           <!--For notification icon-->
+            <button class="icon-btn" id="bell" >
+              <svg viewBox="0 0 25 25" fill="none" stroke="blue" stroke-width="3" >
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+              </svg>
+              <span class="badge" id="badge">0</span>
+            </button>
+
+            <button class="new-btn" data-install hidden type="button">Install app</button>
+
+            <button class="new-btn" data-view="new">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              New Task
+            </button>
+          </div>
+        </header>
+<!-- main navigations-->
+
+        <nav class="nav" >
+          <button class="active" data-view="today">Today's Tasks</button>
+          <button data-view="history">History &amp; Status</button>
+          <button data-view="settings">Alarm &amp; Settings</button>
+        </nav>
+
+        <!-- Today dashboard -->
+        <section class="view active" id="today">
+          <div class="hero-row">
+            <div class="hero">
+              <div class="eyebrow" id="hero-eyebrow">Stay consistent, plan better and become the best achiever😊</div>
+              <h1 id="hero-title">Plan your task for today.</h1>
+              <p id="hero-text">Add your tasks for today.</p>
+            </div>
+            <div class="date" id="current-date">Today</div>
+          </div>
+<!--progress bar-->
+          <div class="progress-card">
+            <div class="progress-line">
+              <span>Daily Task Progress</span>
+              <b id="progress-count">0 of 0 Tasks Completed (0%)</b>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="task-list" id="today-list">
+            <div class="empty">No tasks for today. Add one to make your plan more achievable.</div>
+          </div>
+        </section>
+
+        <!-- History dashboard -->
+        <section class="view" id="history">
+          <div class="hero-row">
+            <div class="hero">
+              <div class="eyebrow">Your task history</div>
+              <h1>History &amp; Status</h1>
+              <p>See how your planning habits are moving forward.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Task history</h2>
+                  <p class="panel-intro">Every task, with its latest status.</p>
+                </div>
+                <button class="danger-btn" id="clear-history" type="button">Clear all Tasks</button>
+              </div>
+              <div id="history-list">
+                <div class="empty">Your task history appear here.</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>OVERVIEW</h2>
+              <p class="panel-intro">Your current planning overview.</p>
+              <div class="stats" id="stats"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Alarm sound and install -->
+        <section class="view" id="settings">
+          <div class="hero-row">
+            <div class="hero">
+              <div class="eyebrow">Make it yours</div>
+              <h1>Alarm &amp; Settings</h1>
+              <p>Choose the ring you hear when a task time is reached.</p>
+            </div>
+          </div>
+
+          <div class="panel form-card">
+            <h2>Alarm sound</h2>
+            <p class="panel-intro">Tap a sound to hear it. It plays while the app is open or running in the background.</p>
+            <div class="tone-list" id="tone-list"></div>
+
+            <div class="form-grid settings-grid">
+              <div class="field full">
+                <label for="ring-file">Use your own sound</label>
+                <input id="ring-file" type="file" accept="audio/*" />
+                <span class="helper" id="ring-file-status">mp3, wav, m4a or ogg, up to 3 MB.</span>
+              </div>
+              <div class="field">
+                <label for="ring-volume">Volume</label>
+                <input id="ring-volume" type="range" min="0.1" max="1" step="0.05" />
+              </div>
+              <div class="field">
+                <label for="ring-seconds">Ring for</label>
+                <select id="ring-seconds">
+                  <option value="0">Once</option>
+                  <option value="15">15 seconds</option>
+                  <option value="30">30 seconds</option>
+                  <option value="60">1 minute</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label class="check-row"><input id="ring-vibrate" type="checkbox" /> Vibrate on phones</label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <span class="helper">When the app is fully closed, the phone or computer plays its own notification sound.</span>
+              <span class="btn-row">
+                <button class="ghost-btn" id="ring-preview" type="button">Preview</button>
+                <button class="ghost-btn" id="ring-preview-stop" type="button">Stop</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="panel form-card install-card">
+            <h2>Install on this device</h2>
+            <p class="panel-intro" id="install-note"></p>
+            <button class="primary-btn" data-install hidden type="button">Install app</button>
+          </div>
+        </section>
+
+        <!-- New task dashboard -->
+        <section class="view" id="new">
+          <div class="hero-row">
+            <div class="hero">
+              <div class="eyebrow">Plan your next Achievement</div>
+              <h1>Add a new task</h1>
+              <p>Set a clear task and its time so you know what to do next.</p>
+            </div>
+          </div>
+
+          <div class="panel form-card">
+            <form id="task-form">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="title">Task title</label>
+                  <input id="title" name="title" required placeholder="e.g. Studying" />
+                </div>
+
+                <div class="field">
+                  <label for="sub_task">Sub_task title</label>
+                  <input id="sub_task" name="sub_task" required placeholder="e.g. Mathematics" />
+                </div>
+
+                <div class="field">
+                  <label for="priority"  >Priority</label>
+                  <select id="priority" name="priority" >
+                    <option>High</option>
+                    <option selected>Medium</option>
+                    <option>Low</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="date">Task date</label>
+                  <input id="date" name="date" type="date" required />
+                </div>
+
+                <div class="field">
+                  <label for="time">Task alarm time</label>
+                  <input id="time" name="time" type="time" required />
+                </div>
+
+                <div class="field full">
+                  <label for="notes">Notes <span class="helper">(optional)</span></label>
+                  <textarea id="notes" name="notes" placeholder="Add a short reminder or next step..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <span class="helper">You will be notified when this task time is reached.</span>
+                <button class="primary-btn" type="submit">Save Task</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <aside class="notice-panel" id="notices">
+        <h3>Notifications</h3>
+        <p class="notice-status" id="notice-status"></p>
+        <div id="notice-list">
+          <div class="notice-item"><span>You stuck to plan. Nice work.</span></div>
+        </div>
+        <div class="notice-actions">
+          <button class="ghost-btn" id="enable-notifications" type="button">Enable notifications</button>
+          <button class="ghost-btn" id="test-notification" type="button">Send test</button>
+        </div>
+      </aside>
+
+      <div class="ring-banner" id="ring-banner" hidden>
+        <span id="ring-text">Task reminder</span>
+        <button class="primary-btn" id="ring-stop" type="button">Stop ring</button>
+      </div>
+
+      <div class="toast" id="toast" role="status"></div>
+    </main>
+
+    <!-- Loaded after the page content so the HTML shows first. -->
+    <script src="ring.js"></script>
+    <script src="pwa.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
