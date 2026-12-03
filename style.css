@@ -28,14 +28,15 @@ body {
   margin: 0;
   background: #f5f5f9;
   color: var(--ink);
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family:Georgia, 'Times New Roman', Times, serif
+  
 }
 
 button,
 input,
 select,
 textarea {
-  font: inherit;
+  font: Georgia, 'Times New Roman', Times, serif
 }
 
 button {
@@ -69,7 +70,7 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 700 20px 'Space Grotesk';
+  font: 700 20px 'times new roman', Times, serif;
   letter-spacing: -0.5px;
 }
 
@@ -122,7 +123,7 @@ button {
   border-radius: 9px;
   background: #ee5964;
   color: #fff;
-  font: 700 10px 'DM Sans';
+  font: 700 10px 'times new roman', Times, serif;
 }
 
 .new-btn,
@@ -202,7 +203,7 @@ button {
 
 .hero h1 {
   margin: 6px 0 4px;
-  font: 700 clamp(26px, 4vw, 38px) 'Space Grotesk';
+  font: 700 clamp(26px, 4vw, 38px) 'times new roman', Times, serif;
   letter-spacing: -1.3px;
 }
 
@@ -388,7 +389,7 @@ button {
 
 .panel h2 {
   margin: 0 0 4px;
-  font: 700 18px 'Space Grotesk';
+  font: 700 18px 'times new roman', Times, serif;
 }
 
 .panel-intro {
@@ -412,7 +413,7 @@ button {
 .stat strong {
   display: block;
   margin-bottom: 5px;
-  font: 700 28px 'Space Grotesk';
+  font: 700 28px 'times new roman', Times, serif;
 }
 
 .stat span {
@@ -577,7 +578,7 @@ button {
 
 .notice-panel h3 {
   margin: 0 0 10px;
-  font: 700 16px 'Space Grotesk';
+  font: 700 16px 'times new roman', Times, serif;
 }
 
 .notice-item {
@@ -718,7 +719,9 @@ button {
   line-height: 1;
 }
 .del-btn:hover,
-.del-btn:focus-visible { background: var(--red); color: var(--red-ink); }
+.del-btn:focus-visible { 
+  background: var(--red);
+   color: var(--red-ink); }
 
 .panel-head {
   display: flex;
@@ -761,34 +764,69 @@ button {
 /* --------------------------------------------------------------------------
    Alarm settings, install button and ringing banner
    -------------------------------------------------------------------------- */
-.tone-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 18px; }
-.tone-option { display: flex; align-items: center; gap: 8px; padding: 11px 12px; border: 1px solid #dedeea; border-radius: 10px; background: #fbfbfd; font-size: 13px; cursor: pointer; }
-.tone-option:has(input:checked) { border-color: var(--purple); background: #efeeff; font-weight: 700; }
+.tone-list {
+   display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+     gap: 8px;
+      margin-bottom: 18px; }
+.tone-option {
+   display: flex; 
+   align-items: center; 
+   gap: 8px; padding: 11px 12px; 
+   border: 1px solid #dedeea; 
+   border-radius: 10px; 
+   background: #fbfbfd; 
+   font-size: 13px; 
+   cursor: pointer; }
+.tone-option:has(input:checked) {
+   border-color: var(--purple); 
+   background: #efeeff; 
+   font-weight: 700; }
 .settings-grid { margin-top: 4px; }
 .field input[type='range'] { padding: 0; }
 .field input[type='file'] { padding: 9px; }
-.check-row { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.check-row {
+   display: flex; 
+   align-items: center; 
+   gap: 8px; 
+   font-weight: 600; }
 .field .check-row input { width: auto; }
-.btn-row { display: flex; gap: 8px; }
+.btn-row {
+   display: flex; 
+   gap: 8px; }
 .install-card { margin-top: 16px; }
 .install-card .primary-btn { width: auto; }
 [hidden] { display: none !important; }
 
 .ring-banner {
-  position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; z-index: 10;
-  display: flex; align-items: center; gap: 14px; transform: translateX(-50%);
-  width: min(460px, calc(100vw - 24px)); padding: 12px 14px;
-  border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700;
-  box-shadow: var(--shadow); animation: ring-pulse 1s ease-in-out infinite;
+  position: fixed; 
+  top: calc(12px + env(safe-area-inset-top, 0px)); 
+  left: 50%; z-index: 10;
+  display: flex; align-items: center; 
+  gap: 14px; transform: translateX(-50%);
+  width: min(460px, calc(100vw - 24px)); 
+  padding: 12px 14px;
+  border-radius: 14px; 
+  background: var(--ink); 
+  color: #fff; 
+  font-weight: 700;
+  box-shadow: var(--shadow); 
+  animation: ring-pulse 1s ease-in-out infinite;
 }
-.ring-banner span { flex: 1; min-width: 0; }
+.ring-banner span { 
+  flex: 1; 
+  min-width: 0; }
 @keyframes ring-pulse { 50% { transform: translateX(-50%) scale(1.02); } }
 
 /* Respect phone notches when installed full-screen */
-.app { padding-top: calc(34px + env(safe-area-inset-top, 0px)); padding-bottom: calc(34px + env(safe-area-inset-bottom, 0px)); }
+.app { 
+  padding-top: calc(34px + env(safe-area-inset-top, 0px)); 
+  padding-bottom: calc(34px + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 700px) {
   .app { padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
-  .top-actions { flex-wrap: wrap; justify-content: flex-end; }
+  .top-actions {
+     flex-wrap: wrap; 
+    justify-content: flex-end; }
 }
 
 /* --------------------------------------------------------------------------
@@ -807,7 +845,7 @@ body {
 }
 .app {
   width: 100%;
-  min-height: 100vh;
+  min: height 100vh;;
   min-height: 100dvh;
   padding-left: max(20px, env(safe-area-inset-left, 0px));
   padding-right: max(20px, env(safe-area-inset-right, 0px));
@@ -822,7 +860,7 @@ body {
 }
 
 /* Phones and small tablets: full width, bigger text and touch targets */
-@media (max-width: 700px) {
+@media (max-width:700px) {
   .app {
     padding-top: calc(14px + env(safe-area-inset-top, 0px));
     padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
@@ -831,15 +869,31 @@ body {
   }
   body { font-size: 16px; }
 
-  .topbar { flex-wrap: wrap; gap: 12px; }
-  .brand { flex: 1 1 100%; font-size: 20px; }
-  .top-actions { flex: 1 1 100%; justify-content: space-between; flex-wrap: nowrap; gap: 8px; }
-  .top-actions .new-btn { flex: 1; min-height: 44px; font-size: 15px; }
-  .icon-btn { width: 46px; height: 46px; flex: 0 0 auto; }
-  .icon-btn svg { width: 22px; height: 22px; }
+  .topbar {
+     flex-wrap: wrap; 
+     gap: 12px; }
+  .brand { flex: 1 1 100%; 
+    font-size: 20px; }
+  .top-actions { flex: 1 1 100%; 
+    justify-content: space-between; 
+    flex-wrap: nowrap; gap: 8px; }
+  .top-actions .new-btn { 
+    flex: 1; 
+    min-height: 44px; 
+    font-size: 15px; }
+  .icon-btn { width: 46px; 
+    height: 46px; 
+    flex: 0 0 auto; }
+  .icon-btn svg {
+     width: 22px; 
+     height: 22px; }
 
-  .nav { margin-left: -2px; margin-right: -2px; }
-  .nav button { padding: 12px 16px; font-size: 15px; }
+  .nav {
+     margin-left: -2px; 
+     margin-right: -2px; }
+  .nav button { 
+    padding: 12px 16px; 
+    font-size: 15px; }
 
   .hero-row { margin: 0 0 14px; }
   .hero p { font-size: 15px; }
@@ -848,15 +902,22 @@ body {
   .progress-card, .panel { border-radius: 14px; }
   .panel { padding: 16px; }
   .progress-card { padding: 16px; }
-  .progress-line { flex-direction: column; gap: 4px; font-size: 14px; }
+  .progress-line { flex-direction: column; 
+    gap: 4px; 
+    font-size: 14px; }
   .progress-track { height: 12px; }
 
-  .task-card { gap: 12px; padding: 14px 12px; }
-  .check { width: 24px; height: 24px; }
-  .task-title { font-size: 16px; white-space: normal; overflow: visible; }
+  .task-card { gap: 12px; 
+    padding: 14px 12px; }
+  .check { width: 24px; 
+    height: 24px; }
+  .task-title { font-size: 16px; 
+    white-space: normal; 
+    overflow: visible; }
   .task-meta { font-size: 13px; }
   .priority { font-size: 11px; padding: 6px 9px; }
-  .del-btn { width: 40px; height: 40px; font-size: 24px; }
+  .del-btn { width: 40px; height: 40px; 
+    font-size: 24px; }
 
   .history-row { font-size: 15px; }
   .history-row small { font-size: 13px; }
@@ -865,7 +926,9 @@ body {
   .stat span { font-size: 13px; }
 
   /* 16px inputs stop iPhones from zooming in when a field is tapped */
-  .field input, .field select, .field textarea { font-size: 16px; padding: 14px 12px; }
+  .field input, .field select, .field textarea {
+     font-size: 16px; 
+     padding: 14px 12px; }
   .field label { font-size: 14px; }
   .helper { font-size: 13px; }
   .form-card { max-width: none; }
@@ -878,8 +941,10 @@ body {
 
   .notice-panel {
     top: calc(70px + env(safe-area-inset-top, 0px));
-    left: 12px; right: 12px; width: auto;
-    max-height: calc(100dvh - 100px); overflow: auto;
+    left: 12px; right: 12px; 
+    width: auto;
+    max-height: calc(100dvh - 100px); 
+    overflow: auto;
   }
   .toast {
     left: 12px; right: 12px;
