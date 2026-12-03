@@ -1,5 +1,5 @@
 /* Service worker: offline support + reminders that can fire when the app is closed. */
-const CACHE = 'taskplanner-v1';
+const CACHE = 'taskplanner-v2';
 const SHELL = [
   './', 'index.html', 'style.css', 'ring.js', 'pwa.js', 'main.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
@@ -22,7 +22,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-/* ---- Offline: network first for pages, cache first (and refresh) for the rest ---- */
+/* ---- Offline: always try the network first, fall back to the saved copy ---- */
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -44,19 +44,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Network first, so an updated version of the app shows up right away.
+  // The saved copy is only used when the device is offline.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const fresh = fetch(request)
-        .then((response) => {
-          if (response && (response.ok || response.type === 'opaque')) {
-            const copy = response.clone();
-            caches.open(CACHE).then((c) => c.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || fresh;
-    }),
+    fetch(request)
+      .then((response) => {
+        if (response && (response.ok || response.type === 'opaque')) {
+          const copy = response.clone();
+          caches.open(CACHE).then((c) => c.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request)),
   );
 });
 
